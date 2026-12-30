@@ -24,7 +24,7 @@ class CurrencyFetcherService
             $r = Http::timeout(self::TIMEOUT)
                 ->connectTimeout(self::CONNECT_TIMEOUT)
                 ->acceptJson()
-                ->get("https://tasa.synti.dev/v1/{$ruta}/oficial");
+                ->get("http://127.0.0.1:8095/v1/{$ruta}/oficial");
 
             $rate = (float) ($r->json('promedio') ?? 0);
             $confirmada = $r->json('fechaActualizacion');
